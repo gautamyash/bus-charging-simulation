@@ -1,0 +1,187 @@
+{
+  "name": "Scenario 4 - Operator-heavy",
+  "route": {
+    "segments": [
+      {
+        "start": "Bengaluru",
+        "end": "A",
+        "distance": 100
+      },
+      {
+        "start": "A",
+        "end": "B",
+        "distance": 120
+      },
+      {
+        "start": "B",
+        "end": "C",
+        "distance": 100
+      },
+      {
+        "start": "C",
+        "end": "D",
+        "distance": 120
+      },
+      {
+        "start": "D",
+        "end": "Kochi",
+        "distance": 100
+      }
+    ]
+  },
+  "stations": [
+    {
+      "name": "A",
+      "chargers": 1
+    },
+    {
+      "name": "B",
+      "chargers": 1
+    },
+    {
+      "name": "C",
+      "chargers": 1
+    },
+    {
+      "name": "D",
+      "chargers": 1
+    }
+  ],
+  "weights": {
+    "individual": 1.0,
+    "operator": 2.0,
+    "overall": 1.0
+  },
+  "speed_kmph": 60,
+  "battery_range_km": 240,
+  "charge_minutes": 25,
+  "assumptions": [
+    "Speed is a constant 60 km/h, so a 100 km leg takes 100 minutes and a 120 km leg 120 minutes.",
+    "Endpoints (Bengaluru, Kochi) fully charge every bus before departure and are not scheduled.",
+    "Stations charge buses as late as range allows, and pull a charge earlier only when the next forced station is already busy and the current one is free.",
+    "When several buses contend for one charger, the weighted score decides order; ties break by earliest arrival then bus id.",
+    "Departure times are clock times on a single evening; arrivals past midnight are shown with a +1d marker."
+  ],
+  "buses": [
+    {
+      "id": "bus-BK-01",
+      "operator": "kpn",
+      "direction": "forward",
+      "departure": "19:00"
+    },
+    {
+      "id": "bus-BK-02",
+      "operator": "kpn",
+      "direction": "forward",
+      "departure": "19:15"
+    },
+    {
+      "id": "bus-BK-03",
+      "operator": "kpn",
+      "direction": "forward",
+      "departure": "19:30"
+    },
+    {
+      "id": "bus-BK-04",
+      "operator": "kpn",
+      "direction": "forward",
+      "departure": "19:45"
+    },
+    {
+      "id": "bus-BK-05",
+      "operator": "kpn",
+      "direction": "forward",
+      "departure": "20:00"
+    },
+    {
+      "id": "bus-BK-06",
+      "operator": "kpn",
+      "direction": "forward",
+      "departure": "20:15"
+    },
+    {
+      "id": "bus-BK-07",
+      "operator": "kpn",
+      "direction": "forward",
+      "departure": "20:30"
+    },
+    {
+      "id": "bus-BK-08",
+      "operator": "kpn",
+      "direction": "forward",
+      "departure": "20:45"
+    },
+    {
+      "id": "bus-BK-09",
+      "operator": "freshbus",
+      "direction": "forward",
+      "departure": "21:00"
+    },
+    {
+      "id": "bus-BK-10",
+      "operator": "flixbus",
+      "direction": "forward",
+      "departure": "21:15"
+    },
+    {
+      "id": "bus-KB-01",
+      "operator": "freshbus",
+      "direction": "reverse",
+      "departure": "19:00"
+    },
+    {
+      "id": "bus-KB-02",
+      "operator": "flixbus",
+      "direction": "reverse",
+      "departure": "19:15"
+    },
+    {
+      "id": "bus-KB-03",
+      "operator": "kpn",
+      "direction": "reverse",
+      "departure": "19:30"
+    },
+    {
+      "id": "bus-KB-04",
+      "operator": "freshbus",
+      "direction": "reverse",
+      "departure": "19:45"
+    },
+    {
+      "id": "bus-KB-05",
+      "operator": "flixbus",
+      "direction": "reverse",
+      "departure": "20:00"
+    },
+    {
+      "id": "bus-KB-06",
+      "operator": "kpn",
+      "direction": "reverse",
+      "departure": "20:15"
+    },
+    {
+      "id": "bus-KB-07",
+      "operator": "freshbus",
+      "direction": "reverse",
+      "departure": "20:30"
+    },
+    {
+      "id": "bus-KB-08",
+      "operator": "flixbus",
+      "direction": "reverse",
+      "departure": "20:45"
+    },
+    {
+      "id": "bus-KB-09",
+      "operator": "kpn",
+      "direction": "reverse",
+      "departure": "21:00"
+    },
+    {
+      "id": "bus-KB-10",
+      "operator": "freshbus",
+      "direction": "reverse",
+      "departure": "21:15"
+    }
+  ]
+}
